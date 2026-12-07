@@ -2,7 +2,7 @@
 
 Nhóm: TungMountain · Máy: Colab T4 · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen3-0.6B
-Repo: https://github.com/phuthaitran/K5-L3B-Track3-Day21-TungMountain-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
+Repo: K5-L3B-Track3-Day21-TungMountain-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
 Link adapter / GGUF: https://drive.google.com/drive/folders/1kZkiSeGBICwAr7Iq2Cvgma3qoyjV0rY0?usp=sharing · Công cụ AI đã dùng: ChatGPT hỗ trợ đọc repo và soạn báo cáo; không tạo số liệu. Claude code hỗ trợ tìm và sửa lỗi khi chạy.
 
 ## 1 · Mask audit
