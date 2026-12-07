@@ -29,9 +29,9 @@ Kết luận: trên 20 task tool dev, adapter live đạt pass^3 0.90 so với 0
 | file | MB | pass^k |
 |---|---|---|
 | trước export (HF) | — | 0.90 |
-| [điền file] | [số] | [số] |
+| GGUF | chưa có artifact | chưa đo |
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+CP4 chưa chạy được trong môi trường repo hiện tại: không có adapter trong `adapters/` (chỉ có `.gitkeep`) và chưa có `results/export.json`. Vì vậy nhóm chưa thể kết luận export có làm giảm điểm hay xác nhận chat template trong GGUF; cần chạy lại CP4 trên máy có adapter đã train rồi cập nhật bảng này.
 
 ## 5 · Điều chúng tôi chưa chắc
-So sánh tool dùng 20 task và k=3; SQL regression cũng chạy trên dev slice giới hạn. Kết quả có sampling (temperature 0.7), nên có thể biến động theo lượt chạy; chưa có nhiều seed hay đánh giá trên máy/backend khác. Kết quả CP4 sau export chưa có trong repo tại thời điểm cập nhật báo cáo.
+So sánh tool dùng 20 task và k=3; SQL regression cũng chạy trên dev slice giới hạn. Kết quả có sampling (temperature 0.7), nên có thể biến động theo lượt chạy; chưa có nhiều seed hay đánh giá trên máy/backend khác. CP4 chưa chạy vì adapter không có trong repo, nên chưa có kết quả round-trip.
