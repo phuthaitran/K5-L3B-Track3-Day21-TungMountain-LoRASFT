@@ -15,23 +15,23 @@ Config: r=16 α=32 lr=0.0002 epochs=1.0 → adapters/n21-lora · rows: 1040 · t
 
 Khi train model, loss chỉ thể hiện mức độ khớp (fit) của model trên tập dữ liệu huấn luyện hiện tại (training set). Nó không phản ánh chính xác khả năng tổng quát hóa (generalization) của model trên dữ liệu mới thực tế (dev/test set), do đó không thể dùng nó làm cơ sở duy nhất để kết luận model có hoạt động tốt hay không vì có nguy cơ bị overfitting
 
-## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
+## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = 3)
 
 | | prompt | pass^k | tokens / solved |
 |---|---|---|---|
-| base (prompt tốt nhất) | [điền mode] | [số] | [số] |
-| adapted | zero | [số] | [số] |
-| regression: contract còn lại | base → adapted | [số] → [số] | |
+| base (prompt tốt nhất) | few | 0.35 | 10898 |
+| adapted | zero | 0.90 | 3121 |
+| regression: contract còn lại (SQL) | few | 0.15 → 0.25 | — |
 
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+Kết luận: trên 20 task tool dev, adapter live đạt pass^3 0.90 so với 0.35 của base dùng few-shot; token/task giải được giảm từ 10898 xuống 3121. Điểm SQL regression tăng từ 0.15 lên 0.25 trong lần đo này; đây là kết quả trên một dev slice nhỏ, không chứng minh tổng quát hóa rộng.
 
 ## 4 · Export
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | [số] |
+| trước export (HF) | — | 0.90 |
 | [điền file] | [số] | [số] |
 
 [viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
 
 ## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+So sánh tool dùng 20 task và k=3; SQL regression cũng chạy trên dev slice giới hạn. Kết quả có sampling (temperature 0.7), nên có thể biến động theo lượt chạy; chưa có nhiều seed hay đánh giá trên máy/backend khác. Kết quả CP4 sau export chưa có trong repo tại thời điểm cập nhật báo cáo.
