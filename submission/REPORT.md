@@ -3,10 +3,10 @@
 Nhóm: TungMountain · Máy: Colab T4 · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen3-0.6B
 Repo: https://github.com/phuthaitran/K5-L3B-Track3-Day21-TungMountain-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: https://drive.google.com/drive/folders/1kZkiSeGBICwAr7Iq2Cvgma3qoyjV0rY0?usp=sharing · Công cụ AI đã dùng: [điền, hoặc "không"]
+Link adapter / GGUF: https://drive.google.com/drive/folders/1kZkiSeGBICwAr7Iq2Cvgma3qoyjV0rY0?usp=sharing · Công cụ AI đã dùng: ChatGPT hỗ trợ đọc repo và soạn báo cáo; không tạo số liệu.
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Loss chỉ áp dụng cho quyết định cuối của assistant: 37/1194 token (3,1%) ở dòng mẫu; system prompt, user, các lượt assistant trước và tool result đều được mask. Tool result là quan sát do môi trường trả về, nên tính loss lên phần này có thể dạy model tự tạo observation; prompt inference cũng phải là prefix của chuỗi train, điều chỉ đúng ở lượt cuối trong 1/4 lượt của trajectory mẫu.
 
 ## 2 · Train
 Config: r=16 α=32 lr=0.0002 epochs=1.0 → adapters/n21-lora · rows: 1040 · thời gian: 12,1 phút.
